@@ -1,0 +1,808 @@
+\documentclass{article}
+\usepackage{graphicx} 
+\usepackage{amsmath}
+\usepackage[top=0.4in, bottom=1in, left=1in, right=1in]{geometry}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\title {Measuring Maximum Distance in Projectile Motion Based on Angle of Launch \\ [1em] 'Bennett Theory$^1$'}
+\author{Philopater Hermina, Cesar Misku, and Khuzaima Hashmi}
+
+\date{AP Physics C: Mechanics \\ Dr. Evangelista \\ [1em] September 2026}
+
+\begin{document}
+
+\maketitle{}
+
+\section{Abstract}
+Projectile motion describes the motion of any object that is launched into the air at any height. Projectile motion is affected by gravity, represented by the constant $g$. In this lab, we investigated how the horizontal range changes when we vary the launch angle $\theta$ while keeping the initial velocity and initial height the same for all launches. 
+
+\section{Introduction}
+Nicolò Tartaglia was an Italian engineer, surveyor, and bookkeeper of the then Republic of Venice. He was tasked with creating a model to find the best angle to shoot a cannonball, and by having that information, the king could be the most powerful in the region. Tartaglia believed that the cannonball went in a linear upward motion, and then was pulled down violently by a strong force in the negative direction, causing it to curve at the top and begin making its way down. We set out to test Niccolò Tartaglia's theory that an object shot at different angles will achieve a different distance $x$ based on the angle $\theta$, the greatest being 45 degrees. In this lab, we launched marbles at different angles $\theta$ from atop a table to measure the furthest possible distance $x$ that could be achieved from a specific angle. We believe that the maximum range achieved during projectile motion will be achieved at an angle less than $45^\circ$ since the height we are launching the marble from is greater than the height it lands on.
+
+\section{Derivation}
+To begin, we first derived an equation for the horizontal range of projectile motion. But let us derive the basic kinematic formulas first:
+
+Velocity, $v$, is the rate of change of position, $x$, over time, $t$.
+
+\[
+v = \frac{dx}{dt}
+\]
+
+And acceleration, $a$, is the rate of change of velocity.
+
+\[
+a = \frac{dv}{dt}
+\]
+
+Solving for the small change in velocity,
+
+\[
+a\ dt = dv
+\]
+
+To find the total change in velocity over a time interval, we add up all $dv$'s.
+
+\[
+\int a\,dt = \int dv 
+\]
+
+Assuming $a$ is constant,
+
+\[
+a\,t + C = v 
+\]
+
+Using condition $v = v_0$ when $t = 0$,
+
+\[
+C = v_0
+\]
+
+So, 
+
+\[
+v = v_0 + at
+\]
+
+Using $v = \frac{dx}{dt}$ and substituting it,
+
+\[ 
+\frac{dx}{dt} = v_0 + at
+\]
+
+Solving for $dx$,
+
+\[
+dx = (v_0 + at)\,dt
+\]
+
+To find total displacement, we must integrate.
+
+\[
+\int dx = \int (v_0 + at)\,dt
+\]
+
+\[
+x = \int v_0\,dt + \int at\,dt
+\]
+
+\[
+x = v_0t + \frac{1}{2}at^2 + C
+\]
+
+At $t = 0$ we use $x = x_0$ so $C = x_0$. So we get,
+
+\[
+\boxed{x = x_0 + v_0t + \frac{1}{2}at^2}
+\]
+
+In order to derive an equation for the horizontal range, we must split up velocity into two components.
+
+\[
+v_x = v\cos\theta
+\]
+\[
+v_y = v\sin\theta
+\]
+
+We replace the variable $x$, which represents horizontal distance, with $y$ to represent vertical distance. Our goal is to solve for the time it takes to reach maximum height, then down to a height of zero.
+
+\[
+\Delta y = v_0\sin\theta\,t - \frac{1}{2}gt^2
+\]
+
+The change in height is 0 because the projectile lands at the same height it was shot from.
+
+\[
+\Delta y = 0
+\]
+
+\[
+0 = v_0\sin\theta t - \frac{1}{2}gt^2
+\]
+
+\[
+\frac{1}{2}gt^2 = v_0\sin\theta t
+\]
+
+Cancel out $t$
+
+\[
+\frac{1}{2}gt = v_0\sin\theta
+\]
+
+\[
+gt = 2v_0\sin\theta
+\]
+
+\[
+\boxed{t = \frac{2v_0\sin\theta}{g}}
+\]
+
+We are looking for the horizontal range, so we will use the horizontal component of velocity multiplied by the time it takes for total projectile time. 
+
+\[
+v_{0x}t = \Delta x
+\]
+
+\[
+v_0\cos\theta\,t = \Delta x
+\]
+
+\[
+v_0\cos\theta(\frac{2v_0\sin\theta}{g}) = \Delta x
+\]
+
+\[
+\frac{2v_0^2\sin\theta\cos\theta}{g} = \Delta x
+\]
+
+The identify $2\sin\theta\cos\theta = \sin(2\theta)$
+
+\[
+\boxed{\Delta x = \frac{v_0^2\sin(2\theta)}{g} }
+\]
+
+The horizontal range is maximized (if vertical displacement is zero) when $\theta = 45^\circ$ because $\sin\theta$ is maximized at $\sin90$, so $\sin(2 \times \theta) = \sin(90)$ and $\theta = 45^\circ.$
+
+\vspace{1cm} 
+
+But, in our investigation, the initial height of the projectile launcher was greater (above) than the height at which the object landed, so we substitute $\Delta y = -h$
+
+\[
+-h = v_0\sin\theta\,t - \frac{1}{2}gt^2
+\]
+
+\[
+-\frac{1}{2}gt^2 + v_0\sin\theta\,t + h = 0
+\]
+
+Now use the quadratic formula
+
+\[
+\frac{-b\pm \sqrt{b^2-4ac}}{2a}
+\]
+
+After multiplying the expression by $-1$,
+
+\[
+a = \frac{1}{2}g, \qquad
+b = -v_0\sin\theta, \qquad
+c = -h
+\]
+
+So,
+
+\[
+t =
+\frac{v_0\sin\theta \pm
+\sqrt{v_0^2\sin^2\theta + 2gh}}
+{g}
+\]
+
+Since time must be positive, we use the positive solution:
+
+\[
+t =
+\frac{v_0\sin\theta +
+\sqrt{v_0^2\sin^2\theta + 2gh}}
+{g}
+\]
+
+Multiplying the horizontal component of velocity by the total time for the projectile motion to complete,
+
+\[
+\boxed {\Delta x = v_0\cos\theta (\frac{v_0\sin\theta + \sqrt{v_0^2\sin^2\theta + 2gh}}{g})}
+\]
+
+\section{Methods}
+Niccolò Tartaglia, during the Italian Renaissance in 1537, tasked himself with developing a theory capable of predicting cannonball range. He found that by taking the angle and dividing it by 10, then multiplying it by 7.5, he would get a reasonably close value for the distance. 
+
+\[
+x = \frac{\theta}{10} \times 7.5
+\]
+For our lab, we were given a miniature cannon which works by placing the marble inside of the cannon and pulling the marble back so it can have some potential energy. By using clamps, we ensured the cannon was secure at the angle it was pointed to on the table, the position of the marble is also locked by a clamp. The cannon was then used to launch the marble. The cannon-marble system is placed on an elevated surface, while the landing point of the marble is on the ground. Stools were placed on the ground, with meter sticks placed on top of them to measure the horizontal distance crossed before touching the ground. Our cannon has an angle measurer to help us determine the angle of our cannon at launch.
+
+Our goal is to find which angle gives us the maximum range for projectile motion, so we test the launch at different angles, ordered from greatest to least. 
+
+\resizebox{0.95\textwidth}{!}{%
+
+\begin{tikzpicture}[>=Stealth]
+
+\draw[thick] (-1,0) -- (12.5,0);
+\node[below] at (6,-0.5) {Floor};
+
+\draw[thick] (2.3,0) -- (2.55,2.0);
+\draw[thick] (2.8,0) -- (2.55,2.0);
+\draw[thick] (2.3,0.8) -- (2.8,0.8);
+\draw[thick] (2.2,2.0) rectangle (2.9,2.15);
+\node[below] at (2.55,0) {Stool};
+
+\draw[thick] (6.2,0) -- (6.45,2.0);
+\draw[thick] (6.7,0) -- (6.45,2.0);
+\draw[thick] (6.2,0.8) -- (6.7,0.8);
+\draw[thick] (6.1,2.0) rectangle (6.8,2.15);
+\node[below] at (6.45,0) {Stool};
+
+\draw[thick] (10.3,0) -- (10.55,2.0);
+\draw[thick] (10.8,0) -- (10.55,2.0);
+\draw[thick] (10.3,0.8) -- (10.8,0.8);
+\draw[thick] (10.2,2.0) rectangle (10.9,2.15);
+\node[below] at (10.55,0) {Stool};
+
+\draw[thick] (0.4,2.15) -- (10.9,2.15);
+\node[left] at (0.4,2.35) {Table};
+
+\draw[thick] (2.55,2.15) -- (6.45,2.15);
+
+\foreach \x in {2.75,2.95,...,6.25}
+{
+    \draw (\x,2.15) -- (\x,2.27);
+}
+
+\node[below] at (4.5,2.05) {Meter stick 1};
+
+\draw[thick] (6.45,2.15) -- (10.55,2.15);
+
+\foreach \x in {6.65,6.85,...,10.45}
+{
+    \draw (\x,2.15) -- (\x,2.27);
+}
+
+\node[below] at (8.5,2.05) {Meter stick 2};
+
+\draw[thick] (0.15,2.15) -- (0.15,4.25);
+\draw[thick] (0.15,4.25) -- (1.75,4.25);
+
+\draw[thick] (0.55,4.25) rectangle (1.65,4.4);
+
+\draw[thick, rotate around={20:(1.1,4.4)}]
+    (1.1,4.4) rectangle (2.0,4.6);
+
+\draw[<->] (-0.55,0) -- (-0.55,4.25);
+\node[left] at (-0.55,2.15) {$h$};
+
+\draw[->, thick] (1.75,4.75) -- (2.65,5.15);
+\node[above left] at (2.3,5.05) {$v_0$};
+
+\draw (1.55,4.45) arc[start angle=0,end angle=20,radius=0.55];
+\node at (2.0,4.55) {$\theta$};
+
+\coordinate (landing) at (10.55,2.15);
+
+\draw[dashed, thick]
+    (1.9,4.65)
+    .. controls (4.6,6.7) and (7.7,6.6) ..
+    (landing);
+
+\draw (5.8,6.2) circle (0.11);
+\node[above] at (5.8,6.35) {Marble};
+
+\draw[->, thick] (6.8,5.8) -- (6.8,4.8);
+\node[right] at (6.8,5.3) {$g$};
+
+\fill (landing) circle (0.06);
+\node[above left] at (landing) {Landing point};
+
+\draw[<->] (2.25,0.35) -- (10.55,0.35);
+\node[above] at (6.4,0.35)
+    {Horizontal range $\Delta x$};
+
+\end{tikzpicture}
+
+}
+
+\section{Procedure}
+
+According to the law of conservation of energy, we know that when an object with some initial velocity is shot upward, the initial kinetic energy is converted into gravitational potential energy, resulting in a height determined by the acceleration of gravity in the opposite direction.
+
+Initial velocity, $v_0$; height, $h$, is the maximum height achieved; gravity, $g$, is the force pulling down on the marble. By launching the marble directly vertical at a 90 degree angle, we can find the initial velocity of the marble. 
+
+\[
+\frac{1}{2}mv_0^2 = mgh
+\]
+
+\[
+\frac{1}{2}v_0^2 =gh
+\]
+
+\[
+v_0^2=2gh
+\]
+
+\[
+v_0 = \sqrt{2gh}
+\]
+
+Our height was measured to be \textbf{0.29583 meters}, plugging it in we get:
+
+\[
+v_0 = \sqrt{2(9.81)(0.29583)}
+\]
+
+which comes out to:
+
+\[
+\boxed{v_0 = 2.409 \frac{m}{s}}
+\]
+
+Plotting our derived equation on a 2D Cartesian coordinate system, with the horizontal range, $\Delta x$, as the y-axis; as a function of $\theta$ which is represented by the x-axis, we receive,
+
+\[
+y = (2.409)\cos (x) (\frac{(2.409)\sin (x) + \sqrt{(2.409)^2\sin^2(x) + 2(9.81)(0.29583)}}{(9.81)})
+\]
+
+\[
+0^\circ \leq x \leq 90^\circ
+\]
+
+
+
+\[
+\begin{tikzpicture}
+
+\begin{axis}[
+    width=13cm,
+    height=8cm,
+    xmin=0,
+    xmax=90,
+    ymin=0,
+    ymax=1,
+    xlabel={Launch Angle $\theta$ (degrees)},
+    ylabel={Horizontal Range $\Delta x$ (m)},
+    xtick={0,10,20,30,40,50,60,70,80,90},
+    ytick={0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0},
+    grid=both,
+    legend style={
+        at={(0.98,0.98)},
+        anchor=north east
+    }
+]
+
+\addplot[
+    thick,
+    domain=0:90,
+    samples=300
+]
+{
+(2.409*cos(x)/9.81)
+*
+(
+2.409*sin(x)
++
+sqrt(
+2.409^2*sin(x)^2
++
+2*9.81*0.29583
+)
+)
+};
+
+\addlegendentry{Theoretical Range}
+
+\addplot[
+    only marks,
+    mark=*,
+    mark size=3.5pt
+]
+coordinates {
+    (35.26,0.83664)
+};
+
+\node[
+    anchor=east
+] at (axis cs:32.5,0.89)
+{\text{Maximum}};
+
+\node[
+    anchor=east
+] at (axis cs:32.5,0.845)
+{$(35.26^\circ,\ 0.83664\text{ m})$};
+
+\end{axis}
+
+\end{tikzpicture}
+\]
+
+According to the plotted graph, our projectile should reach a maximum range of 0.83664 meters at 35.26 degrees.
+
+\section{Results}
+
+We launch the marble at different angles three times each and measure the distance each time. Then we compute the averages of the distances to their corresponding angles:
+
+\begin{table}[H]
+\centering
+
+\renewcommand{\arraystretch}{1.6}
+
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+
+$\theta$
+& $90^\circ$
+& $80^\circ$
+& $70^\circ$
+& $60^\circ$
+& $50^\circ$
+& $45^\circ$
+& $40^\circ$
+& $35^\circ$
+& $30^\circ$
+& $20^\circ$
+& $10^\circ$
+& $0^\circ$ \\
+
+\hline
+
+$\Delta x_1$ (m)
+& $0.00$
+& $0.16$
+& $0.42$
+& $0.67$
+& $0.81$
+& $0.81$
+& $0.83$
+& $0.85$
+& $0.81$
+& $0.76$
+& $0.71$
+& $0.62$ \\
+
+\hline
+
+$\Delta x_2$ (m)
+& $0.00$
+& $0.12$
+& $0.43$
+& $0.67$
+& $0.80$
+& $0.81$
+& $0.82$
+& $0.84$
+& $0.78$
+& $0.74$
+& $0.70$
+& $0.65$ \\
+
+\hline
+
+$\Delta x_3$ (m)
+& $-0.10$
+& $0.10$
+& $0.44$
+& $0.68$
+& $0.79$
+& $0.82$
+& $0.83$
+& $0.84$
+& $0.77$
+& $0.79$
+& $0.64$
+& $0.65$ \\
+
+\hline
+
+$\Delta \overline{x}$ (m)
+& $\mathbf{-0.033}$
+& $\mathbf{0.127}$
+& $\mathbf{0.430}$
+& $\mathbf{0.673}$
+& $\mathbf{0.800}$
+& $\mathbf{0.813}$
+& $\mathbf{0.827}$
+& $\mathbf{0.843}$
+& $\mathbf{0.787}$
+& $\mathbf{0.763}$
+& $\mathbf{0.683}$
+& $\mathbf{0.640}$ \\
+
+\hline
+
+\end{tabular}
+}
+
+\end{table}
+
+Plotting all of our data points on the same graph, we obtain,
+
+\[
+\begin{tikzpicture}
+
+\begin{axis}[
+    width=13cm,
+    height=8cm,
+    xmin=0,
+    xmax=90,
+    ymin=0,
+    ymax=1,
+    xlabel={Launch Angle $\theta$ (degrees)},
+    ylabel={Horizontal Range $\Delta x$ (m)},
+    xtick={0,10,20,30,40,50,60,70,80,90},
+    ytick={0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0},
+    grid=both,
+    legend style={
+        at={(0.98,0.98)},
+        anchor=north east
+    }
+]
+
+\addplot[
+    thick,
+    domain=0:90,
+    samples=300
+]
+{
+(2.409*cos(x)/9.81)
+*
+(
+2.409*sin(x)
++
+sqrt(
+2.409^2*sin(x)^2
++
+2*9.81*0.29583
+)
+)
+};
+
+\addlegendentry{Theoretical Range}
+
+\addplot[
+    only marks,
+    mark=*,
+    mark size=2pt
+]
+coordinates {
+    (0,0.64)
+    (10,0.68)
+    (20,0.7633)
+    (30,0.7867)
+    (35,0.843)
+    (40,0.8267)
+    (45,0.8133)
+    (50,0.8)
+    (60,0.673)
+    (70,0.430)
+    (80,0.1267)
+    (90,0)
+};
+
+\addlegendentry{Experimental Data}
+
+\addplot[
+    only marks,
+    mark=*,
+    mark size=3.5pt
+]
+coordinates {
+    (35.26,0.83664)
+};
+
+\node[
+    anchor=east
+] at (axis cs:32.5,0.89)
+{\text{Maximum}};
+
+\node[
+    anchor=east
+] at (axis cs:32.5,0.845)
+{$(35.26^\circ,\ 0.83664\text{ m})$};
+
+\end{axis}
+
+\end{tikzpicture}
+\]
+
+Our calculated maximum range was 0.83664 meters at 35.26 degrees, while our experimental data illustrated a maximum range of 0.843 meters at 35 degrees.
+
+\vspace{1cm} 
+Comparing and contrasting our data points with Tartaglia's theory, we plot Tartaglia's data points in our graph to get an outstanding view of the differences and similarities.
+
+\[
+\begin{tikzpicture}
+
+\begin{axis}[
+    width=13cm,
+    height=8cm,
+    xmin=0,
+    xmax=90,
+    ymin=0,
+    ymax=1,
+    xlabel={Launch Angle $\theta$ (degrees)},
+    ylabel={Horizontal Range $\Delta x$ (m)},
+    xtick={0,10,20,30,40,50,60,70,80,90},
+    ytick={0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0},
+    grid=both,
+    legend style={
+        at={(0.98,0.98)},
+        anchor=north east
+    }
+]
+
+\addplot[
+    thick,
+    domain=0:90,
+    samples=300
+]
+{
+(2.409*cos(x)/9.81)
+*
+(
+2.409*sin(x)
++
+sqrt(
+2.409^2*sin(x)^2
++
+2*9.81*0.29583
+)
+)
+};
+
+\addlegendentry{Theoretical Range}
+
+\addplot[
+    only marks,
+    mark=*,
+    mark size=2pt
+]
+coordinates {
+    (0,0.64)
+    (10,0.68)
+    (20,0.7633)
+    (30,0.7867)
+    (35,0.843)
+    (40,0.8267)
+    (45,0.8133)
+    (50,0.8)
+    (60,0.673)
+    (70,0.430)
+    (80,0.1267)
+    (90,0)
+};
+
+\addplot[
+    only marks,
+    mark=star,
+    mark size=4pt
+]
+coordinates {
+    (0,0.64)
+    (7.5,0.68)
+    (15,0.7633)
+    (22.5,0.7867)
+    (26.25,0.843)
+    (30,0.8267)
+    (33.75,0.8133)
+    (37.5,0.8)
+    (45,0.673)
+    (52.5,0.430)
+    (60,0.1267)
+    (67.5,0)
+};
+
+\addlegendentry{Experimental Data}
+
+\addplot[
+    only marks,
+    mark=*,
+    mark size=3.5pt
+]
+coordinates {
+    (35.26,0.83664)
+};
+
+\node[
+    anchor=east
+] at (axis cs:32.5,0.89)
+{\text{Maximum}};
+
+\node[
+    anchor=east
+] at (axis cs:32.5,0.845)
+{$(35.26^\circ,\ 0.83664\text{ m})$};
+
+\addlegendentry{Tartaglia's Data}
+
+\end{axis}
+
+\end{tikzpicture}
+\]
+
+
+\section{Conclusion Discussion}
+
+Percent error is calculated by 
+\[
+|\frac{\textup{Experimental Value - Theoretical Value}}{\textup{Theoretical Value}}| \times 100 \%
+\]
+
+The angle that we received from our experiment was $35^{\circ}$ while our theoretical value was calculated to be $35.26^{\circ}.$ This gives us a percent error of:
+\[
+\boxed{0.737\%}
+\]
+
+\vspace{1cm}
+
+To compare our data points with the theory Tartaglia presented, we use the mean difference formula,
+
+\[
+\textup{Mean Difference} = \frac{\sum|R_E-R_T|}{n}
+\]
+
+Where we sum up all of our experimental values, $R_E$, and all of Tartaglia's values, $R_T$, then divide by the number of data points we are comparing.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Distance (m)} &
+\textbf{Experimental} &
+\textbf{Tartaglia} &
+\textbf{Difference} \\ \hline
+
+0.6400 & $0^\circ$  & $0^\circ$     & $0^\circ$ \\
+0.6800 & $10^\circ$ & $7.5^\circ$   & $2.5^\circ$ \\
+0.7633 & $20^\circ$ & $15^\circ$    & $5^\circ$ \\
+0.7867 & $30^\circ$ & $22.5^\circ$  & $7.5^\circ$ \\
+0.8430 & $35^\circ$ & $26.25^\circ$ & $8.75^\circ$ \\
+0.8267 & $40^\circ$ & $30^\circ$    & $10^\circ$ \\
+0.8133 & $45^\circ$ & $33.75^\circ$ & $11.25^\circ$ \\
+0.8000 & $50^\circ$ & $37.5^\circ$  & $12.5^\circ$ \\
+0.6730 & $60^\circ$ & $45^\circ$    & $15^\circ$ \\
+0.4300 & $70^\circ$ & $52.5^\circ$  & $17.5^\circ$ \\
+0.1267 & $80^\circ$ & $60^\circ$    & $20^\circ$ \\
+0.0000 & $90^\circ$ & $67.5^\circ$  & $22.5^\circ$ \\ \hline
+
+\end{tabular}
+\caption{Comparison of experimental and Tartaglia launch angles for equal horizontal ranges.}
+\end{table}
+
+The mean difference is 
+
+\[
+\textup{Mean Difference} = \frac{0+2.5+5+7.5+8.75+10+11.25+12.5+15+17.5+20+22.5}{12}
+\]
+
+\[
+= \frac{132.5}{12}
+\]
+
+\[
+\boxed{11.04167^{\circ}}
+\]
+
+Possible reasons for the margin of error include, but are not limited to, human error when measuring the data and incorrect math during the derivation and/or the plugging-in-numbers process.
+
+As a result of this experiment, the data supported the hypothesis that the farthest shot could be achieved at an angle less than $45^\circ$. Because we fired from a higher position than where it landed, the farthest distance traveled was achieved at an angle lower than 45 degrees. 
+
+\section{References}
+Tartaglia, N. (1537). Nova scientia [New science]. S. da Sabio.
+
+\end{document}
